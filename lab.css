@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.45 system-ui, sans-serif;
+  color: #f6f3f4;
+  background: #141114;
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { line-height: 1.15; margin: .5em 0; }
+p { margin: 0 0 1em; color: #e0d9dd; }
+a { color: #ffabba; }
+.launcher main { max-width: 40rem; margin: auto; padding: 1.5rem; }
+.variants { padding: 0; list-style: none; }
+.variants a { display: block; padding: .7rem 0; }
+
+html:has(.variant), .variant { height: 100%; overflow: hidden; }
+.variant .shell {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: hidden;
+}
+@media (display-mode: standalone) {
+  .variant .shell { height: 100%; }
+}
+.scroll, .dock { grid-area: 1 / 1; }
+.scroll { overflow-y: auto; }
+.content {
+  max-width: 38rem;
+  margin: auto;
+  padding: calc(16px + var(--top)) 1rem calc(100px + var(--bottom));
+}
+.card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #51424a;
+  border-radius: 1rem;
+  background: #221c20;
+}
+.card:last-child { margin-bottom: 0; }
+.notice { color: #f1c77d; }
+label { display: block; }
+input, textarea, button {
+  font: inherit;
+  border: 1px solid #76616c;
+  border-radius: .55rem;
+  color: inherit;
+  background: #282126;
+  padding: .65rem;
+}
+input, textarea { width: 100%; margin-top: .35rem; }
+button { min-height: 44px; margin: .2rem 0; cursor: pointer; }
+button:focus-visible, input:focus-visible, a:focus-visible, textarea:focus-visible {
+  outline: 2px solid #ffabba;
+  outline-offset: 2px;
+}
+.dock {
+  align-self: end;
+  justify-self: center;
+  width: min(calc(100% - 24px), 720px);
+  height: 78px;
+  margin-bottom: calc(10px + var(--bottom));
+  border: 2px solid #ff677e;
+  border-radius: 40px;
+  background: #281a23ed;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.fixed-area { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.fixed-area::before, .fixed-area::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.fixed-area::before { top: 0; background: #66d8ff; }
+.fixed-area::after { bottom: 0; background: #74f3a5; }
+.measure {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.measure > i { position: absolute; top: 0; left: 0; width: 0; }
+.measure > b { padding: var(--top) 0 var(--bottom); position: absolute; }

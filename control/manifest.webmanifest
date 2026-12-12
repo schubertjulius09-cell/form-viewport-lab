@@ -1,0 +1,18 @@
+{
+  "id": "/form-viewport-lab/id/control",
+  "name": "FORM Lab A",
+  "short_name": "FORM Lab A",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#141114",
+  "background_color": "#141114",
+  "icons": [
+    {
+      "src": "../lab-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

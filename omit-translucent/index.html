@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#141114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FORM Lab C">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../lab-icon.png">
+  <link rel="stylesheet" href="../lab.css">
+  <script defer src="../probe.js"></script>
+  <title>FORM Lab C · Status bar style omitted</title>
+</head>
+<body class="variant" data-experiment="omit-translucent">
+  <div class="shell">
+    <div class="scroll">
+      <main class="content">
+        <h1>C · Status bar style omitted</h1>
+        <p id="display-mode" class="notice"></p>
+        <section class="card">
+          <p>The cyan line marks the top web edge. The green line marks the bottom web edge. Take a full screenshot while the keyboard is closed.</p>
+          <button id="start" type="button">Start recording</button>
+          <button id="checkpoint" type="button">Mark checkpoint</button>
+          <p id="status" role="status">Ready</p>
+        </section>
+        <section class="card">
+          <label for="keyboard">Keyboard test field</label>
+          <input id="keyboard" inputmode="decimal" autocomplete="off" placeholder="Tap to open the keyboard">
+          <p>Dismiss it using the iPhone keyboard controls, then mark another checkpoint.</p>
+        </section>
+        <section class="card">
+          <p>This is the final card. Scroll until it clears the dock outline.</p>
+          <button id="save" type="button">Finish and copy report</button>
+          <textarea id="report" aria-label="Diagnostic report" rows="8" readonly hidden></textarea>
+        </section>
+      </main>
+    </div>
+    <div class="dock" aria-hidden="true">FORM dock outline<br>78 px tall</div>
+  </div>
+  <div class="fixed-area" aria-hidden="true"></div>
+  <div class="measure" aria-hidden="true"></div>
+</body>
+</html>
